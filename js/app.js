@@ -12,8 +12,10 @@
   const found = new Set(read("echo-found-clues"));
   let selectedFaction = localStorage.getItem("echo-faction") || "";
   const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const map = L.map("map",{zoomControl:true,scrollWheelZoom:true}).setView(center,14);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,subdomains:"abc",attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  const sectorBounds = L.latLngBounds([[52.355,4.865],[52.390,4.920]]);
+  const map = L.map("map",{zoomControl:true,scrollWheelZoom:true,minZoom:13,maxZoom:18,maxBounds:sectorBounds,maxBoundsViscosity:1,worldCopyJump:false}).setView(center,14);
+  map.setMaxBounds(sectorBounds);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{minZoom:13,maxZoom:19,noWrap:true,bounds:sectorBounds,keepBuffer:2,subdomains:"abc",attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   const markers = new Map();
   function markerIcon(isFound){return L.divIcon({className:"",html:'<div class="echo-marker '+(isFound?"":"unknown")+'"></div>',iconSize:[14,14],iconAnchor:[7,7]});}
   function showModal(title,eyebrow,body,actions=""){ $("modalTitle").textContent=title; $("modalEyebrow").textContent=eyebrow; $("modalBody").innerHTML=body; $("modalActions").innerHTML=actions; $("modal").classList.remove("hidden");}
