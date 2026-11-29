@@ -11,52 +11,43 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="ECHO главная"><span class="brand-mark">E</span><span>ECHO<small>НУЛЕВОЙ СИГНАЛ</small></span></a>
-      <div class="signal-status"><i></i> СИГНАЛ АКТИВЕН</div>
-      <button class="icon-button" id="profileButton" aria-label="Профиль">◉</button>
-    </header>
-
-    <main>
-      <section class="intro">
-        <div><p class="eyebrow">ОПЕРАЦИЯ 001 / ГОРОДСКОЙ СЕКТОР</p><h1>Они уже <em>среди вас.</em></h1><p class="subline">Исследуй город. Находи следы. Собери правду.</p></div>
-        <div class="signal-clock"><span>СЛЕДУЮЩИЙ СИГНАЛ</span><strong id="countdown">--:--:--</strong><small>ОБНОВЛЕНИЕ КАЖДЫЕ 3 ЧАСА</small></div>
-      </section>
-
-      <section class="map-panel" aria-label="Карта расследования">
-        <div class="map-topline"><span><b class="live-dot"></b> КАРТА РАССЛЕДОВАНИЯ</span><span id="mapCoords">СЕКТОР 01 · ONLINE</span></div>
-        <div id="map"></div>
-        <div class="map-legend"><span><i class="legend-found"></i> Обнаружено</span><span><i class="legend-unknown"></i> Неизвестно</span><span><i class="legend-signal"></i> Сигнал</span></div>
-        <button class="locate-button" id="locateButton" title="Вернуться к сектору">⌖</button>
-      </section>
-
-      <section class="mission-card">
-        <div class="mission-heading"><div><p class="eyebrow">ТЕКУЩЕЕ ДЕЛО</p><h2>Нулевой сигнал</h2></div><span class="case-tag">ДЕЛО #001</span></div>
-        <p class="mission-copy">В 23:47 городские радиостанции одновременно приняли неизвестную передачу. Источник сигнала не установлен.</p>
-        <div class="mission-progress"><div><span>СОБРАНО УЛИК</span><b id="clueProgress">0 / 3</b></div><div class="progress-track"><i id="progressBar"></i></div></div>
-        <button class="primary-button" id="openCase">ОТКРЫТЬ МАТЕРИАЛЫ ДЕЛА <span>↗</span></button>
-      </section>
-
-      <section class="feed-section">
-        <div class="section-heading"><div><p class="eyebrow">ПОСЛЕДНИЕ ДАННЫЕ</p><h2>Найденные сигналы</h2></div><span class="muted" id="clueCount">0 материалов</span></div>
-        <div id="clueList" class="clue-list"><div class="empty-state">Пока нет обнаруженных материалов.<br>Исследуй отмеченные точки на карте.</div></div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="map"><span>⌖</span>КАРТА</button>
-      <button class="nav-item" data-tab="case"><span>▤</span>ДЕЛО</button>
-      <button class="nav-item" data-tab="archive"><span>▣</span>АРХИВ</button>
-      <button class="nav-item" data-tab="faction"><span>⬡</span>ФРАКЦИЯ</button>
-    </nav>
-  </div>
-
-  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-backdrop" data-close="true"></div>
-    <article class="modal-card"><button class="modal-close" id="closeModal" aria-label="Закрыть">×</button><p class="eyebrow" id="modalEyebrow">ОБНАРУЖЕННЫЙ МАТЕРИАЛ</p><h2 id="modalTitle">Сигнал</h2><div id="modalBody"></div><div id="modalActions"></div></article>
-  </div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/app.js"></script>
-</body>
-</html>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ECHO главная"><span class="brand-mark">E</span><span>ECHO<small>НУЛЕВОЙ СИГНАЛ</small></span></a>
+    <div class="signal-status"><i></i> СИГНАЛ АКТИВЕН</div>
+    <button class="icon-button" id="profileButton" aria-label="Профиль">◉</button>
+  </header>
+  <main>
+    <div class="tab-screen active" id="screen-map">
+      <section class="intro"><div><p class="eyebrow">ОПЕРАЦИЯ 001 / ГОРОДСКОЙ СЕКТОР</p><h1>Они уже <em>среди вас.</em></h1><p class="subline">Исследуй город. Находи следы. Собери правду.</p></div><div class="signal-clock"><span>СЛЕДУЮЩИЙ СИГНАЛ</span><strong id="countdown">--:--:--</strong><small>ОБНОВЛЕНИЕ КАЖДЫЕ 3 ЧАСА</small></div></section>
+      <section class="map-panel" aria-label="Карта расследования"><div class="map-topline"><span><b class="live-dot"></b> КАРТА РАССЛЕДОВАНИЯ</span><span id="mapCoords">СЕКТОР 01 · ONLINE</span></div><div id="map"></div><div class="map-legend"><span><i class="legend-found"></i> Обнаружено</span><span><i class="legend-unknown"></i> Неизвестно</span><span><i class="legend-signal"></i> Сигнал</span></div><button class="locate-button" id="locateButton" title="Вернуться к сектору">⌖</button></section>
+      <section class="mission-card"><div class="mission-heading"><div><p class="eyebrow">ТЕКУЩЕЕ ДЕЛО</p><h2>Нулевой сигнал</h2></div><span class="case-tag">ДЕЛО #001</span></div><p class="mission-copy">В 23:47 городские радиостанции одновременно приняли неизвестную передачу. Источник сигнала не установлен.</p><div class="mission-progress"><div><span>СОБРАНО УЛИК</span><b id="clueProgress">0 / 3</b></div><div class="progress-track"><i id="progressBar"></i></div></div><button class="primary-button" data-open-tab="case">ОТКРЫТЬ МАТЕРИАЛЫ ДЕЛА <span>↗</span></button></section>
+      <section class="feed-section"><div class="section-heading"><div><p class="eyebrow">ПОСЛЕДНИЕ ДАННЫЕ</p><h2>Найденные сигналы</h2></div><span class="muted" id="clueCount">0 материалов</span></div><div id="clueList" class="clue-list"></div></section>
+    </div>
+    <section class="tab-screen" id="screen-case">
+      <div class="page-heading"><p class="eyebrow">ОПЕРАЦИЯ 001 / ДОСЬЕ</p><h1>Дело <em>«Нулевой сигнал»</em></h1><p class="subline">Материалы расследования и текущая версия событий.</p></div>
+      <article class="content-card"><p class="eyebrow">ИСХОДНЫЕ ДАННЫЕ</p><h2>23:47 — момент передачи</h2><p>Городские радиостанции одновременно приняли неизвестную передачу. Источник сигнала не установлен. Через несколько секунд часть записей была повреждена.</p><p>На карте отмечены три точки, связанные с передачей. Исследуй их и сохрани найденные материалы в архив.</p><div class="mission-progress"><div><span>СОБРАНО УЛИК</span><b id="caseProgress">0 / 3</b></div><div class="progress-track"><i id="caseProgressBar"></i></div></div></article>
+      <div class="section-heading"><div><p class="eyebrow">ЦЕЛИ РАССЛЕДОВАНИЯ</p><h2>Что нужно выяснить</h2></div></div>
+      <div class="objective-list"><div class="objective"><b>01</b><span>Установить источник радиосигнала</span><i>В РАБОТЕ</i></div><div class="objective"><b>02</b><span>Расшифровать последовательность 04—17—04—23</span><i>В РАБОТЕ</i></div><div class="objective"><b>03</b><span>Выяснить, кто появился на записи в 23:47</span><i>В РАБОТЕ</i></div></div>
+      <button class="primary-button" data-open-tab="map">ВЕРНУТЬСЯ К КАРТЕ <span>↗</span></button>
+    </section>
+    <section class="tab-screen" id="screen-archive">
+      <div class="page-heading"><p class="eyebrow">ЛИЧНОЕ ХРАНИЛИЩЕ</p><h1>Архив <em>материалов</em></h1><p class="subline">Здесь хранятся все найденные улики и документы.</p></div>
+      <div class="archive-summary"><strong id="archiveCount">0 / 3</strong><span>МАТЕРИАЛОВ СОХРАНЕНО</span></div>
+      <div id="archiveList" class="archive-list"></div>
+    </section>
+    <section class="tab-screen" id="screen-faction">
+      <div class="page-heading"><p class="eyebrow">СООБЩЕСТВО / СТОРОНЫ КОНФЛИКТА</p><h1>Выбери <em>фракцию</em></h1><p class="subline">Три взгляда на один сигнал. Выбор определит, кому ты доверяешь.</p></div>
+      <div class="faction-list">
+        <article class="faction-card" data-faction="the_veil"><div class="faction-symbol">◈</div><div><p class="eyebrow">THE VEIL</p><h2>Завеса</h2><p>Не всякая правда должна быть открыта. Они скрывают опасные сведения, чтобы защитить город.</p><button class="faction-select" data-select-faction="the_veil">ВЫБРАТЬ ФРАКЦИЮ</button></div></article>
+        <article class="faction-card" data-faction="the_pulse"><div class="faction-symbol">⌁</div><div><p class="eyebrow">THE PULSE</p><h2>Импульс</h2><p>Каждый сигнал должен быть услышан. Они стремятся раскрыть все данные и поделиться ими.</p><button class="faction-select" data-select-faction="the_pulse">ВЫБРАТЬ ФРАКЦИЮ</button></div></article>
+        <article class="faction-card" data-faction="the_flux"><div class="faction-symbol">⬡</div><div><p class="eyebrow">THE FLUX</p><h2>Поток</h2><p>Реальность меняется от выбора. Они считают, что истина зависит от того, кто её ищет.</p><button class="faction-select" data-select-faction="the_flux">ВЫБРАТЬ ФРАКЦИЮ</button></div></article>
+      </div>
+      <p class="faction-note" id="factionNote">Выбор сохраняется на этом устройстве в демонстрационной версии.</p>
+    </section>
+  </main>
+  <nav class="bottom-nav"><button class="nav-item active" data-tab="map"><span>⌖</span>КАРТА</button><button class="nav-item" data-tab="case"><span>▤</span>ДЕЛО</button><button class="nav-item" data-tab="archive"><span>▣</span>АРХИВ</button><button class="nav-item" data-tab="faction"><span>⬡</span>ФРАКЦИЯ</button></nav>
+</div>
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-backdrop" data-close="true"></div><article class="modal-card"><button class="modal-close" id="closeModal" aria-label="Закрыть">×</button><p class="eyebrow" id="modalEyebrow">ОБНАРУЖЕННЫЙ МАТЕРИАЛ</p><h2 id="modalTitle">Сигнал</h2><div id="modalBody"></div><div id="modalActions"></div></article></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="js/app.js"></script>
+</body></html>
